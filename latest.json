@@ -1,17 +1,17 @@
 {
   "repository": "shuaibsaed24-dotcom/BlackBox_Releases",
-  "tag_name": "v2.7.6",
+  "tag_name": "v2.7.7",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-19T07:45:50Z",
-  "body": "Fixes delayed update discovery for existing installations without clearing saved data.\r\n\r\n- Checks after Home opens and regularly while the app is active.\r\n- Adds Settings \u2192 Check for updates, with a visible result and a fresh request.\r\n- Adds an App updates notification through Android-scheduled background checks. Android may delay background work; this is not instant push delivery.\r\n- Requests notification permission after Home opens on Android 13 and later. Background play and notification preferences default on; existing off choices remain respected.\r\n- Keeps APK signature, package, version, size and SHA-256 verification.\r\n\r\nInstall over the existing app. Do not uninstall or clear data. Older versions can still be delayed by their previous cache; installing this APK once applies the fix.",
+  "published_at": "2026-12-19T08:13:01Z",
+  "body": "A cleaner update experience that matches Black Box.\r\n\r\n- Figtree typography, a dark panel, side-by-side Later and Update buttons, and a slim progress bar.\r\n- Tap Update once: after download and verification, Black Box opens Android\u2019s install confirmation automatically while the app is visible.\r\n- Granting install permission continues the update. Cancelling installation or declining permission never creates a repeat-prompt loop.\r\n- Existing titles, history, preferences and shared HD/subtitle badges are preserved.\r\n\r\nTo test detection from 2.7.6, keep it installed and open Black Box or use My Box \u2192 Settings \u2192 Check for updates. The current 2.7.6 dialog handles this upgrade; the redesigned dialog is included in 2.7.7 for subsequent updates. Do not uninstall or clear data.\r\n\r\nAndroid still controls the final installation confirmation. Background notification timing depends on Android scheduling.",
   "assets": [
     {
-      "name": "Black-Box-2.7.6.apk",
+      "name": "Black-Box-2.7.7.apk",
       "state": "uploaded",
       "size": 67725349,
-      "digest": "sha256:38ca23645cd7f8941bce14d7c32d6de8ef94f2d3c1c2b42ff16a33bdd08a3eed",
-      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v2.7.6/Black-Box-2.7.6.apk"
+      "digest": "sha256:78834da0b62e8fe24ca4dc261436e5c6dcda1d4ff7280053502e532ea633b7f4",
+      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v2.7.7/Black-Box-2.7.7.apk"
     }
   ]
 }
