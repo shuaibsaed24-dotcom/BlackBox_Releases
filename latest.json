@@ -1,0 +1,17 @@
+{
+  "repository": "shuaibsaed24-dotcom/BlackBox_Releases",
+  "tag_name": "v2.7.5",
+  "draft": false,
+  "prerelease": false,
+  "published_at": "2026-12-19T07:17:53Z",
+  "body": "Update delivery test for Black Box on Android.\r\n\r\nCompared with 2.7.4, only the version number and displayed version labels change. Design, features, playback, Firebase integration and updater behavior are unchanged.\r\n\r\nBoth versions use shuaibsaed24-dotcom/BlackBox_Releases. If your installed version is 2.7.3 or older, install the supplied 2.7.4 setup APK once to switch the update address, then let Black Box find this release.\r\n\r\nThe app keeps the same package and signing certificate. Install updates over your existing app to retain settings and history.",
+  "assets": [
+    {
+      "name": "Black-Box-2.7.5.apk",
+      "state": "uploaded",
+      "size": 67708965,
+      "digest": "sha256:c2461628775a8b5448f31786627d3dfd40926c3e05186e079345a9a0b75de4c6",
+      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v2.7.5/Black-Box-2.7.5.apk"
+    }
+  ]
+}
