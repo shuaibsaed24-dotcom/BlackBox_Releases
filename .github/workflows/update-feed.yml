@@ -1,0 +1,57 @@
+name: Publish app update feed
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: black-box-update-feed
+  cancel-in-progress: false
+jobs:
+  update-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify latest APK metadata and publish the update feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, re, urllib.request
+          repo = os.environ['GITHUB_REPOSITORY']
+          assert repo == 'shuaibsaed24-dotcom/BlackBox_Releases', 'Unexpected release repository'
+          def api(path, data=None):
+              body = None if data is None else json.dumps(data).encode()
+              request = urllib.request.Request('https://api.github.com/repos/'+repo+'/'+path, data=body,
+                  headers={'Authorization': 'Bearer '+os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json',
+                      'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'BlackBox-release-feed'},
+                  method='GET' if data is None else 'PUT')
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+          release = api('releases/latest')
+          tag = release['tag_name']
+          assert re.fullmatch(r'v?[0-9]{1,3}\.[0-9]{1,3}(\.[0-9]{1,3})?', tag)
+          assert not release['draft'] and not release['prerelease']
+          name = 'Black-Box-'+tag.removeprefix('v')+'.apk'
+          asset = next(a for a in release['assets'] if a['name'] == name)
+          assert asset['state'] == 'uploaded' and 0 < asset['size'] <= 536870912
+          assert re.fullmatch(r'sha256:[a-fA-F0-9]{64}', asset.get('digest', ''))
+          assert asset['browser_download_url'] == 'https://github.com/'+repo+'/releases/download/'+tag+'/'+name
+          feed = {'repository': repo, 'tag_name': tag, 'draft': False, 'prerelease': False,
+              'published_at': release['published_at'], 'body': release.get('body') or '',
+              'assets': [{k:asset[k] for k in ['name','state','size','digest','browser_download_url']]}
+          content = (json.dumps(feed, indent=2)+'\n').encode()
+          update = {'message': 'Publish verified update metadata for '+tag,
+              'content': base64.b64encode(content).decode(), 'branch': 'main'}
+          try:
+              existing = api('contents/latest.json?ref=main')
+              if base64.b64decode(existing['content']) == content:
+                  print('Update feed already matches '+tag)
+                  raise SystemExit(0)
+              update['sha'] = existing['sha']
+          except urllib.error.HTTPError as error:
+              if error.code != 404:
+                  raise
+          api('contents/latest.json', update)
+          print('Published verified update feed for '+tag)
+          PY
