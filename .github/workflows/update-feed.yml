@@ -39,7 +39,7 @@ jobs:
           assert asset['browser_download_url'] == 'https://github.com/'+repo+'/releases/download/'+tag+'/'+name
           feed = {'repository': repo, 'tag_name': tag, 'draft': False, 'prerelease': False,
               'published_at': release['published_at'], 'body': release.get('body') or '',
-              'assets': [{k:asset[k] for k in ['name','state','size','digest','browser_download_url']]}
+              'assets': [{k:asset[k] for k in ['name','state','size','digest','browser_download_url']}]}
           content = (json.dumps(feed, indent=2)+'\n').encode()
           update = {'message': 'Publish verified update metadata for '+tag,
               'content': base64.b64encode(content).decode(), 'branch': 'main'}
