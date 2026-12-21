@@ -1,17 +1,17 @@
 {
   "repository": "shuaibsaed24-dotcom/BlackBox_Releases",
-  "tag_name": "v2.7.9",
+  "tag_name": "v3.0",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-21T14:30:06Z",
-  "body": "- Open announcements in the Black Box inbox. Tap a notification to go straight to its article.\r\n- Review available updates in a native Android dialog, either from an update notification or when you open Black Box.\r\n- Find the masked test address and FCM token in Settings \u2192 Diagnostics. Tap either field to copy it.\r\n- Check for updates, About Black Box and Credits now share one Settings section.\r\n\r\nInstall the APK over your existing Black Box app to keep your saved titles, history and settings.",
+  "published_at": "2026-12-21T14:45:10Z",
+  "body": "- Filter categories by release year or sort titles from newest to oldest and back.\r\n- Switch seasons from the title page or the player with a more compact menu, smoother transitions and a clearer highlight on the current season.",
   "assets": [
     {
-      "name": "Black-Box-2.7.9.apk",
+      "name": "Black-Box-3.0.apk",
       "state": "uploaded",
       "size": 70240164,
-      "digest": "sha256:920c1c3b730be256b03f9033344c3e1bdc86cb7c45883ee827bf7adaaf3bcf9a",
-      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v2.7.9/Black-Box-2.7.9.apk"
+      "digest": "sha256:0f6fa271a3b0c04f190c3f2c324ee7f58aa07cab040b284e389517f60fbcddfe",
+      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v3.0/Black-Box-3.0.apk"
     }
   ]
 }
