@@ -1,17 +1,17 @@
 {
   "repository": "shuaibsaed24-dotcom/BlackBox_Releases",
-  "tag_name": "v2.7.8",
+  "tag_name": "v2.7.9",
   "draft": false,
   "prerelease": false,
-  "published_at": "2026-12-20T01:40:12Z",
-  "body": "Black Box 2.7.8 for Android\r\n\r\n- Cast device connection from Home, Search, My Box and title details, with the outside-player crash fixed.\r\n- Cleaner episode cards, season pickers and content advisories. Player rating buttons removed; buffering no longer covers Pause.\r\n- Hold for temporary 2\u00d7 speed, pinch video resizing, source audio-track selection and improved Next Episode handling.\r\n- Live TMDB search and details, close-match suggestions, regional recommendations and improved Top Rated sorting.\r\n- Shared HD, Full HD, 4K and subtitle indicators refresh across devices.\r\n- Firebase UID in Settings and a separate notification test-token copy action.\r\n\r\nInstall over your existing Black Box app to keep your history, settings and saved titles. No uninstall or data clearing is needed.\r\n\r\nCast playback depends on a compatible source and receiver. Android controls the final installation confirmation, and background update notification timing depends on device scheduling.",
+  "published_at": "2026-12-21T14:30:06Z",
+  "body": "- Open announcements in the Black Box inbox. Tap a notification to go straight to its article.\r\n- Review available updates in a native Android dialog, either from an update notification or when you open Black Box.\r\n- Find the masked test address and FCM token in Settings \u2192 Diagnostics. Tap either field to copy it.\r\n- Check for updates, About Black Box and Credits now share one Settings section.\r\n\r\nInstall the APK over your existing Black Box app to keep your saved titles, history and settings.",
   "assets": [
     {
-      "name": "Black-Box-2.7.8.apk",
+      "name": "Black-Box-2.7.9.apk",
       "state": "uploaded",
-      "size": 70223593,
-      "digest": "sha256:75ff13195d240bfdcb6a3142b78cd0f5725a62e0b38ba96594551c8baee26a7d",
-      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v2.7.8/Black-Box-2.7.8.apk"
+      "size": 70240164,
+      "digest": "sha256:920c1c3b730be256b03f9033344c3e1bdc86cb7c45883ee827bf7adaaf3bcf9a",
+      "browser_download_url": "https://github.com/shuaibsaed24-dotcom/BlackBox_Releases/releases/download/v2.7.9/Black-Box-2.7.9.apk"
     }
   ]
 }
